@@ -1,68 +1,136 @@
+<div align="center">
 
-# Introduction:
-Sup everyone, this is my personal setup for Arch / CachyOS + Hyprland + Caelestia shell, wrapped into one script. Fresh install, a couple of commands, and the whole desktop (shell, apps, configs, themes, bootloader look) ends up the way I like it. No more "ok what was I even using" after every reinstall.
+# ✦ My Dots
 
-# What you will get?
-Caelestia shell v2.5.0 + 17 upstream commits from my fork: my-caelestia-shell (branch custom). Monocraft font everywhere, custom assets, thats about it
-Hyprland config (Lua-based), kitty, fish, starship, nvim, yazi, fastfetch, easyeffects, mpd + mpDris2 + ncmpcpp, equibop settings, nwg-look settings
-Dark theme everywhere (GTK, Qt, browsers), my cursor, Papirus-Dark icons
-Custom SDDM theme (pixel-cyberpunk)
-Custom Limine bootloader look (font, palette, splash)
-Animated wallpaper service (mpvpaper)
-Package lists for the whole thing
-## The basic theme itself is monochrome with slight shades of dark green.
+### Arch / CachyOS · Hyprland · Caelestia
 
-# Installation:
+Personal desktop setup bundled into one install script. Fresh install, a couple of commands, and the shell, apps, configs, themes, and bootloader look are ready to go.
 
-Make a normal user, log in to a graphical session (CachyOS with Hyprland is the easiest way), open a terminal and use this command:
+[![Arch Linux](https://img.shields.io/badge/OS-Arch%20Linux-1793D1?logo=arch-linux&logoColor=white)](https://archlinux.org/)
+[![Hyprland](https://img.shields.io/badge/WM-Hyprland-58E1FF)](https://hyprland.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+</div>
+
+> [!NOTE]
+> This setup is designed for Arch-based systems, especially CachyOS and Arch Linux. Other distributions are not supported.
+
+## ✨ What’s included
+
+- **Caelestia shell** v2.5.0, plus 17 upstream commits from my [`my-caelestia-shell`](https://github.com/FavnyWasTaken/my-caelestia-shell) fork (`custom` branch)
+- Hyprland configuration written in Lua
+- Kitty, Fish, Starship, Neovim, Yazi, and Fastfetch
+- EasyEffects, MPD, mpDris2, and ncmpcpp
+- Equibop and nwg-look settings
+- Dark GTK, Qt, and browser themes
+- Monocraft font, custom cursor, and Papirus-Dark icons
+- Custom **pixel-cyberpunk** SDDM theme
+- Custom Limine bootloader styling: font, palette, and splash screen
+- Animated wallpaper service using mpvpaper
+- Package lists for the full setup
+
+The overall theme is monochrome, with subtle dark-green shades.
+
+## 🚀 Installation
+
+Create a normal user account and log in to a graphical session. CachyOS with Hyprland is the easiest starting point.
+
+```bash
+sudo pacman -S --needed git
+git clone https://github.com/FavnyWasTaken/my-dots.git ~/my-dots
+cd ~/my-dots
+chmod +x install.sh
+./install.sh
 ```
-sudo pacman -S --needed git && git clone https://github.com/FavnyWasTaken/my-dots.git ~/my-dots && cd ~/my-dots && chmod +x install.sh && ./install.sh
+
+When the script finishes, reboot to load the new setup.
+
+> [!WARNING]
+> The installer changes system and user configuration. Review the script and package lists before running it, especially on a system you already use.
+
+## 💻 System requirements and usage
+
+- Installed system size: approximately **14.1 GB**
+- Installation time: approximately **10–15 minutes** under the conditions described below
+- Idle RAM usage: approximately **2.3–2.9 GB**, without `gpu-screen-recorder`
+
+The installation-time estimate assumes an internet connection of at least 80 Mbps and a drive read speed of at least 2000 MB/s.
+
+## 🛠️ Troubleshooting
+
+<details>
+<summary><strong>RAM usage keeps increasing after login</strong></summary>
+
+The setup starts continuous local screen recording with `gpu-screen-recorder`. To disable it, open:
+
+```text
+~/.config/hypr/hyprland/execs.lua
 ```
-After end of script use reboot and enjoy the new system.
 
-# Some information About This Dots
+Find the replay-buffer command around lines 38–41 and comment it out or remove it:
 
-The system itself weighs ±14.1 GB when fully installed, the installation takes about 10-15 minutes if you have an internet speed of at least 80Mbpss and if you have a drive read speed of least 2000 MB/sec. Basic usage RAM wo/ gpu-screen-recorder is 2.3 - 2.9 GB.
-
-# Troubleshooting:
-
-## 1. 
-U can see that every minute after the start of the session, the RAM usage begins to increase, this is not a virus or a miner, this is the fault of the constant local screen recording that runs through GPUs screens recorder, if you need to disable this function go to ~/.config/hypr/hyprland/execs.lua go to line 38-41
+```lua
+-- Replay buffer
+hl.exec_cmd("gpu-screen-recorder -w screen -s 2560x1440 -f 60 -a default_output -c mp4 -r 1800 -restart-replay-on-save yes -bm cbr -q 20000 -o /home/favny/Videos/Replays")
 ```
-- Replay buffer hl.exec_cmd( "gpu-screen-recorder -w screen -s 2560x1440 -f 60 -a default_output -c mp4 -r 1800 -restart-replay-on-save yes -bm cbr -q 20000 -o /home/favny/Videos/Replays")
+
+Then re-enter the session. If you keep the feature enabled, press **SUPER + F1** to save a replay. The original configuration points to `~/Videos/Replays`.
+
+</details>
+
+<details>
+<summary><strong>Caelestia shell theme does not change correctly</strong></summary>
+
+On slower SSDs or HDDs, restarting the shell service may help:
+
+```bash
+systemctl --user restart quickshell-caelestia.service
 ```
-and either delete these lines or comment them out. And re-enter the session. If u want to stay this function, replay videos saves on SUPER + F1 to ~/Video/Replays/U_NEW_REPLAY.mp4
 
-## 2.
+Then try changing the theme again.
 
-Some people may have a problem with changing the theme of the Celestia shell, this happens on weak SSDs/HDDs, it may be pink to fix it use: ``` systemctl --user restart quickshell-caelestia.service ``` And try it again. 
+</details>
 
-## 3.
+<details>
+<summary><strong>Music widget shows no covers or “Unknown”</strong></summary>
 
-No covers / "Unknown" in the music widget: check python-mutagen is installed and that the files actually have tags. A file without tags just shows as unknown, nothing can fix that except tagging it
+Check that `python-mutagen` is installed and that your music files have metadata tags. Untagged files may appear as “Unknown.”
 
-# Music
-My music (several GB) is not in the repo. Too big for git, and its not mine to publish anyway. The script only sets up mpd, mpDris2 and ncmpcpp so they work out of the box. After you copy your music to ~/Music, use this commands:
-```
+</details>
+
+## 🎵 Music setup
+
+The music files are not included in this repository. They are several gigabytes in size and are not mine to redistribute. The script configures MPD, mpDris2, and ncmpcpp.
+
+After copying your music to `~/Music`, run:
+
+```bash
 mpc clear
 mpc update
 mpd add /
 ```
-After this open ncmpcpp (SUPER + M) and on TAB keybinds switch on u album and listing u favorite music (Or not favorite, I know something?)
 
-# Support
+Open ncmpcpp with **SUPER + M**. Use **TAB** to switch views and browse albums, playlists, and your music library.
 
-These dotfiles are not supported on any distributions other than Arch - Based, OS such as Windows 10/11 Other distributions Ubuntu, Gentoo, NixOS and others are not supported. These Dotfiles are best suited for CachyOS and Arch Linux, other even Arch-based distributions may have some problems. If you find a critical vulnerability, problem, or anything else, write it here in Issues. If you have a problem that can be solved in a couple of minutes or with the help of AI, then please solve it yourself.
+## 📦 Support
 
-# Credits
-caelestia-dots/shell - the shell this is all about
+These dotfiles are intended for Arch-based distributions. CachyOS and Arch Linux are the recommended systems; other Arch-based distributions may need adjustments.
 
-Darkkal44/qylock - base of the SDDM theme (GPL, check the license in their repo)
+Windows, Ubuntu, Gentoo, NixOS, and other non-Arch distributions are not supported.
 
-Monocraft font
+- Found a critical vulnerability or a reproducible bug? [Open an issue](https://github.com/FavnyWasTaken/my-dots/issues).
+- For small configuration questions, please check the relevant config and logs first.
 
-everyone whose packages I use in the lists
+## 🙏 Credits
 
-## License
+- [caelestia-dots/shell](https://github.com/caelestia-dots/shell) — the shell this setup is built around
+- [Darkkal44/qylock](https://github.com/Darkkal44/qylock) — base for the SDDM theme; licensed under GPL
+- [Monocraft](https://github.com/IdreesInc/Monocraft) — font
+- The authors and maintainers of the packages used by this setup
 
-MIT for my own stuff (see `LICENSE`). The SDDM theme in `sddm/pixel-cyberpunk` keeps its upstream GPL license. Third-party fonts, images and videos belong to their authors.
+## 📄 License
+
+My own work is licensed under the [MIT License](LICENSE).
+
+The SDDM theme in `sddm/pixel-cyberpunk` retains its upstream GPL license. Third-party fonts, images, and videos belong to their respective authors.
+
