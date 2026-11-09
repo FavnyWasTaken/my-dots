@@ -1,6 +1,7 @@
 <div align="center">
 
 # ✦ My Dots
+<img width="2557" height="1437" alt="image" src="https://github.com/user-attachments/assets/ba142651-b99b-41b0-b801-e2f5e1403c9d" />
 
 ### Arch / CachyOS · Hyprland · Caelestia
 
